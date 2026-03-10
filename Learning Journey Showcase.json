@@ -1,0 +1,284 @@
+{
+  "name": "Learning Journey Showcase",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1xcQZZBwwKZnprtWHhRkGIXFCisV8yMB9HeL7ffGSKcM",
+          "mode": "list",
+          "cachedResultName": "Learning Journey Showcase",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xcQZZBwwKZnprtWHhRkGIXFCisV8yMB9HeL7ffGSKcM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xcQZZBwwKZnprtWHhRkGIXFCisV8yMB9HeL7ffGSKcM/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "2bd61507-927d-4bb6-8d89-32652dc635ad",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "Wq8yoOWyZgUTr7LC",
+          "name": "Google Sheets Trigger account 2645"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are an AI assistant that summarizes learning logs into clear, professional summaries.\n\nBelow is structured learning data from a Google Sheet.\n\nCreate:\n1. A detailed and overall summary\n2. Key topics covered (bullet points)\n3. Skills developed (bullet points)\n4. Tools used (bullet points)\n\nKeep it clear, concise, and professional.\nDo not repeat the raw data.\nFocus on insights and progression.\n\nLearning Data:\nDate: {{ $json.Date }}\nTopic/Module: {{ $json['Topic/Module'] }}\nWhat I Learned: {{ $json['What I Learned'] }}\nSkills/Tools: {{ $json['Skills/Tools'] }}\n\nReturn only the formatted summary.\n",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        208,
+        0
+      ],
+      "id": "643a8007-3e10-4c1f-ac4b-74a5fe1ec692",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        144,
+        208
+      ],
+      "id": "1b54bc76-8f11-4603-ba4b-82fc853278a4",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "ypUok7TbrD0VcunM",
+          "name": "Google Gemini(PaLM) Api account 6643"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a professional LinkedIn content creator.\n\nUsing the learning summary below, create an engaging LinkedIn post.\n\nGoals:\n- Show growth and consistency\n- Highlight key skills developed\n- Make it valuable to professionals\n- Position the author as someone building expertise\n\nStyle Guidelines:\n- Strong opening hook\n- Clear formatting with spacing\n- Professional but authentic tone\n- No emojis unless very relevant (max 2)\n- No excessive hashtags (max 3, relevant only)\n- 8–15 lines max\n- End with a reflective or engaging question\n\nLearning Summary:\n{{ $json.text }}\n\nReturn only the final LinkedIn post.\n",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        528,
+        -272
+      ],
+      "id": "8c30c762-6f04-44ca-9329-27f39ee56cb7",
+      "name": "Linkedin Post Creator"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        528,
+        -96
+      ],
+      "id": "9a7f6be2-14db-4103-8b58-97110fc0b514",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "ypUok7TbrD0VcunM",
+          "name": "Google Gemini(PaLM) Api account 6643"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        512,
+        272
+      ],
+      "id": "36d78fd8-629b-4d37-96ed-c6e2793315fa",
+      "name": "Google Gemini Chat Model2",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "ypUok7TbrD0VcunM",
+          "name": "Google Gemini(PaLM) Api account 6643"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a high-performing X content creator.\n\nUsing the learning summary below, create a sharp, engaging post for X.\n\nRules:\n- Maximum 280 characters\n- Strong hook in first sentence\n- Focus on insights, not repetition\n- Clear and punchy language\n- No hashtags\n- No emojis\n- End with a subtle thought-provoking line\n\nLearning Summary:\n{{ $json.text }}\n\nReturn only the final post.\n",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        576,
+        112
+      ],
+      "id": "7d3aa4ee-61c2-4f17-8d3b-e7d88e246b4b",
+      "name": "X Post Creator"
+    },
+    {
+      "parameters": {
+        "person": "vc2DPinBIV",
+        "text": "={{ $json.text }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.linkedIn",
+      "typeVersion": 1,
+      "position": [
+        880,
+        -272
+      ],
+      "id": "83d5fe32-b36f-4c6e-a63a-65bec6f648d2",
+      "name": "Create a post",
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "iaq0MtKqV6ic6pU4",
+          "name": "LinkedIn account 1904"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "text": "={{ $json.text }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.twitter",
+      "typeVersion": 2,
+      "position": [
+        928,
+        112
+      ],
+      "id": "fac41b14-0840-4f48-9007-e5b2e3c5f32e",
+      "name": "Create Tweet",
+      "credentials": {
+        "twitterOAuth2Api": {
+          "id": "8Sr4Xr53iIuCJtR0",
+          "name": "X account 808"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Linkedin Post Creator",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "X Post Creator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Linkedin Post Creator",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "X Post Creator",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Linkedin Post Creator": {
+      "main": [
+        [
+          {
+            "node": "Create a post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "X Post Creator": {
+      "main": [
+        [
+          {
+            "node": "Create Tweet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "478a1a19-94b2-4580-aaa9-1bd6681f485d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "969257b09ad2942bbaff2e2288304f4969030574d109cdeca05bf11f630884df"
+  },
+  "id": "9G5zZywSafNLWCSA",
+  "tags": []
+}
